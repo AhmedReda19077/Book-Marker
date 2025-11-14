@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark</title>
+    <link rel="shortcut icon" href="./Images/Bookmark.png" type="image/x-icon">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <div class="min-vh-100 bg-dark bg-gradient">
+        <div class="container">
+            <!-- Inputs And Buttons -->
+            <h1 class="text-center py-5">Bookmarker</h1>
+            <div class="text-center">
+                <i class="fa-solid fa-bookmark text-success fs-3"></i>
+                <span class="text-success fs-3 my-2 mx-2 d-inline-block"> Bookmark your favorite sites </span>
+                <i class="fa-solid fa-bookmark text-success fs-3"></i>
+            </div>
+            <div class="form-floating my-3">
+                <input oninput="validation(this)" type="text" class="form-control" id="siteName"
+                    placeholder="Bookmark Name">
+                <label for="siteName">Site Name</label>
+            </div>
+            <div class="form-floating mt-4">
+                <input oninput="validation(this)" type="text" class="form-control" id="siteUrl" placeholder="Site URL">
+                <label for="siteUrl">Site URL</label>
+            </div>
+            <div class="text-center mb-1">
+                <button onclick="save()" class="btn btn-outline-success my-3 px-5">Save</button>
+            </div>
+            <!-- Table -->
+            <table class="table table-bordered table-striped text-center">
+                <thead class="table-dark">
+                    <tr class="text-light">
+                        <th>Index</th>
+                        <th>Name</th>
+                        <th>Visit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="bookMarkTable">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+</body>
+
+</html>
