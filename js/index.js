@@ -40,7 +40,7 @@ function save() {
         Swal.fire({
             icon: "error",
             title: "Oops...",
-            text: "Invalid URL — use a valid format like: example.com or https://example.com"
+            text: "Invalid URL — use a valid format like: https://example.com"
         });
         return;
     }
@@ -138,16 +138,16 @@ function deleteSite(chosen) {
 function validation(ele) {
     var regex = {
         siteName: /^[A-Za-z0-9\u0600-\u06FF\u0750-\u077F ._-]{3,30}$/,
-        siteUrl: /^(https?:\/\/)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)$/
+        siteUrl: /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/
     }
-    if (regex[ele.id].test(ele.value)) {
-        ele.classList.add("is-valid");
-        ele.classList.remove("is-invalid");
-        return true
-    }
-    else {
-        ele.classList.add("is-invalid");
-        ele.classList.remove("is-valid");
-        return false;
-    }
+if (regex[ele.id].test(ele.value)) {
+    ele.classList.add("is-valid");
+    ele.classList.remove("is-invalid");
+    return true
+}
+else {
+    ele.classList.add("is-invalid");
+    ele.classList.remove("is-valid");
+    return false;
+}
 }
